@@ -1,6 +1,12 @@
 package com.citypulse.backend.service;
-import com.fasterxml.jackson.databind.JsonNode; import com.citypulse.backend.exception.BusinessException; import org.springframework.stereotype.Service; import org.springframework.web.client.RestClient;
-import java.util.*;
+import java.util.LinkedHashMap;
+ import java.util.Map;
+
+ import org.springframework.stereotype.Service;
+ import org.springframework.web.client.RestClient;
+
+import com.citypulse.backend.exception.BusinessException;
+import com.fasterxml.jackson.databind.JsonNode;
 @Service
 public class WeatherService {
  private final RestClient client;

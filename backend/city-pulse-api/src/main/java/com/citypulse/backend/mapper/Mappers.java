@@ -1,8 +1,15 @@
 package com.citypulse.backend.mapper;
 
-import com.citypulse.backend.dto.*;
-import com.citypulse.backend.entity.*;
 import org.springframework.stereotype.Component;
+
+import com.citypulse.backend.dto.ActivityDto;
+import com.citypulse.backend.dto.CategoryDto;
+import com.citypulse.backend.dto.ReservationDto;
+import com.citypulse.backend.dto.UserDto;
+import com.citypulse.backend.entity.Activity;
+import com.citypulse.backend.entity.Category;
+import com.citypulse.backend.entity.Reservation;
+import com.citypulse.backend.entity.User;
 
 @Component
 public class Mappers {

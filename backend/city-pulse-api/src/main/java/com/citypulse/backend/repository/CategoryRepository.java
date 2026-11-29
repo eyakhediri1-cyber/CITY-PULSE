@@ -1,4 +1,5 @@
 package com.citypulse.backend.repository;
-import com.citypulse.backend.entity.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.citypulse.backend.entity.Category;
 public interface CategoryRepository extends JpaRepository<Category,Long> {}

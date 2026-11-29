@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.citypulse.backend.entity.Activity;
 import com.citypulse.backend.entity.Category;
@@ -17,7 +18,7 @@ import com.citypulse.backend.repository.UserRepository;
 @Configuration
 public class DataInitializer {
     @Bean
-    CommandLineRunner seed(CategoryRepository categories, ActivityRepository activities, UserRepository users) {
+    CommandLineRunner seed(CategoryRepository categories, ActivityRepository activities, UserRepository users, PasswordEncoder passwordEncoder) {
         return args -> {
             if (categories.count() > 0) return;
 
@@ -34,7 +35,7 @@ public class DataInitializer {
             demo.setFirstName("Inès");
             demo.setLastName("Ben Salem");
             demo.setEmail("demo@citypulse.tn");
-            demo.setPassword("demo123");
+            demo.setPassword(passwordEncoder.encode("demo123"));
             users.save(demo);
 
             add(activities, culture, "Visite guidée Médina de Sousse", "Explorez les ruelles historiques, la ribat et les artisans locaux.", "Sousse", "Medina, Sousse", 35.8256, 10.6366, 12, 32, BigDecimal.valueOf(18));

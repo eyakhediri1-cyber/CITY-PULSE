@@ -1,9 +1,18 @@
 package com.citypulse.backend.entity;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
 
 @Entity @Table(name="reservations")
 public class Reservation {
@@ -21,7 +30,7 @@ public class Reservation {
     private Status status = Status.CONFIRMED;
     private LocalDateTime reservationDate = LocalDateTime.now();
 
-    public enum Status { CONFIRMED, CANCELLED }
+    public enum Status { PENDING, CONFIRMED, CANCELLED }
     public Long getId(){return id;} public void setId(Long v){id=v;}
     public String getReservationReference(){return reservationReference;} public void setReservationReference(String v){reservationReference=v;}
     public User getUser(){return user;} public void setUser(User v){user=v;}

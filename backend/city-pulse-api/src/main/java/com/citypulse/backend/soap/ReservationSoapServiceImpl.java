@@ -1,5 +1,10 @@
 package com.citypulse.backend.soap;
-import com.citypulse.backend.entity.Reservation; import com.citypulse.backend.service.ReservationService; import jakarta.jws.WebService; import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Component;
+
+ import com.citypulse.backend.entity.Reservation;
+ import com.citypulse.backend.service.ReservationService;
+
+ import jakarta.jws.WebService;
 @Component
 @WebService(endpointInterface="com.citypulse.backend.soap.ReservationSoapService",serviceName="ReservationSoapService",portName="ReservationSoapPort",targetNamespace="http://soap.backend.citypulse.com/")
 public class ReservationSoapServiceImpl implements ReservationSoapService {
