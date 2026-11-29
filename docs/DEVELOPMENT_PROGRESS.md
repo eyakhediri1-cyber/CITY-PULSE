@@ -211,3 +211,54 @@ The percentage is measured against implemented user-facing requirements and veri
 - **Real dev startup:** Packaged JAR started against Docker PostgreSQL with profile `dev`, migration V1 applied successfully and Hibernate validation passed.
 - **Restart verification:** PostgreSQL counts remained 5 categories, 15 activities and 1 demo user after application restart.
 - **Remaining:** Seed data could be moved into a versioned Flyway migration if seed rows must be controlled across environments; production secrets and HTTPS/TLS remain deployment concerns.
+
+## Phase 4 — Academic Compliance & Functional Audit (29 November 2026)
+
+### Academic Requirement 1 — Own Java web service
+
+- **Status:** Fully compliant.
+- **Evidence:** The Spring Boot/Java application exposes REST endpoints and Apache CXF SOAP operations.
+- **REST:** activities, categories, users, authentication, reservations and weather endpoints are implemented.
+- **SOAP:** availability, validation, details and cancellation operations are exposed through `/services/reservations?wsdl`.
+- **Real verification:** live HTTP smoke tests returned 200 for public data, login and profile, 401 for protected access without a token, 201 for reservation creation and 200 for reservation cancellation.
+
+### Academic Requirement 2 — Frontend consumes its own service
+
+- **Status:** Fully compliant.
+- **Evidence:** Angular uses `HttpClient` in `ApiService` and `AuthService` to call the Spring Boot backend.
+- **Consumption:** discovery, details, weather, login, profile, reservations and category calls are linked to `/api/*`.
+- **Correction:** API URLs now use Angular environment configuration instead of duplicated hardcoded localhost values.
+- **JWT:** a standalone interceptor adds Bearer tokens and handles 401 sessions.
+
+### Academic Requirement 3 — External web service
+
+- **Status:** Fully compliant for Open-Meteo.
+- **Evidence:** the backend performs live geocoding and forecast calls to Open-Meteo, and Angular renders the returned weather data in the activity detail page.
+- **Live result:** `/api/weather?city=Sousse` returned HTTP 200 with real data.
+- **Leaflet/OpenStreetMap:** the detail page loads seeded latitude/longitude coordinates and an OpenStreetMap tile layer with a marker.
+- **External-library distinction:** Leaflet itself is not treated as the external web service; the verified web service is Open-Meteo and the OpenStreetMap tile server is the map provider.
+
+### Current anomalies corrected
+
+- Angular API/auth URL configuration moved to environment files.
+- SOAP implementation now declares `@Override` for all four interface operations.
+- SOAP integration coverage now includes availability, validation, details and cancellation.
+- Angular build now has production/development API environment replacement.
+
+### Exact validation results
+
+- `mvn clean test`: 9 backend tests, 0 failures, 0 errors.
+- Backend breakdown: 1 PostgreSQL persistence test, 5 JWT/REST tests, 3 SOAP tests.
+- `mvn clean package`: successful.
+- Angular unit tests: 21/21 passed.
+- Angular production build: successful.
+- Remaining Angular warnings:
+  - home component CSS budget exceeded by 46 bytes;
+  - Leaflet reported as CommonJS by Angular optimization.
+
+### Remaining academic presentation items
+
+- Browser end-to-end tests are not yet implemented; live HTTP tests prove backend behavior but not a complete browser walkthrough.
+- The ADMIN dashboard is guarded and visible but does not yet contain full activity/category CRUD forms; the backend CRUD API is complete.
+- Open-Meteo network failure behavior is handled but should be exercised with mocked downtime tests.
+- Coordinate weather lookup is not exposed independently; the current external call accepts a city name and geocodes it.

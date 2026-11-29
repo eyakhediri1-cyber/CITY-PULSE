@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Category { id: number; name: string; description: string; icon: string; }
 export interface Activity { id: number; title: string; description: string; location: string; address: string; latitude: number | null; longitude: number | null; startDate: string; endDate: string; price: number; capacity: number; availablePlaces: number; imageUrl: string; category: Category; }
@@ -10,7 +11,7 @@ export interface Reservation { id: number; reservationReference: string; userId:
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl = environment.apiUrl;
 
   getActivities(page = 0, size = 12): Observable<Page<Activity>> {
     return this.http.get<Page<Activity>>(`${this.baseUrl}/activities`, { params: { page, size } });
