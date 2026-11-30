@@ -15,7 +15,8 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
     (request.method === 'GET' && (
       url.includes('/api/activities') ||
       url.includes('/api/categories') ||
-      url.includes('/api/weather')
+      url.includes('/api/weather') ||
+      url.includes('/api/opentripmap')
     ));
 
   if (!publicRequest && auth.isAuthenticated()) {

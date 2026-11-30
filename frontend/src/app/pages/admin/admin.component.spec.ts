@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
 
 import { AdminComponent } from './admin.component';
 
@@ -10,7 +11,7 @@ describe('AdminComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdminComponent],
-      providers: [provideRouter([])]
+      providers: [provideHttpClient(), provideRouter([])]
     })
     .compileComponents();
     

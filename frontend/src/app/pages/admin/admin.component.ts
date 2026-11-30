@@ -1,36 +1,28 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ApiService, Activity, Category, Reservation } from '../../services/api.service';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <section class="admin">
-      <header>
-        <span>Administration</span>
-        <h1>Tableau de bord</h1>
-        <p>Gestion des ressources CITY-PULSE réservée aux administrateurs.</p>
-      </header>
-      <div class="cards">
-        <article>
-          <span>Activités</span>
-          <h2>Créer et gérer</h2>
-          <p>Les mutations sont protégées côté backend et exigent le rôle ADMIN.</p>
-          <a routerLink="/activities">Voir les activités</a>
-        </article>
-        <article>
-          <span>Réservations</span>
-          <h2>Suivi global</h2>
-          <p>Consultation administrative des réservations via l’API sécurisée.</p>
-          <a routerLink="/reservations">Voir mes réservations</a>
-        </article>
+    <section class="console">
+      <aside class="sidebar"><div class="console-mark">C<span>+</span></div><nav><button class="active">◈<span>Vue globale</span></button><button>◆<span>Activités</span></button><button>◫<span>Catégories</span></button><button>◉<span>Réservations</span></button></nav><a routerLink="/">⌂<span>Accueil</span></a></aside>
+      <div class="console-main"><header><div><span>ADMIN CONTROL / LIVE</span><h1>System overview</h1></div><div class="live"><i></i> LIVE DATABASE</div></header>
+        <div class="metrics"><article><span>ACTIVITÉS</span><strong>{{activities.length}}</strong><small>catalogue actif</small></article><article><span>CATÉGORIES</span><strong>{{categories.length}}</strong><small>univers configurés</small></article><article><span>RÉSERVATIONS</span><strong>{{reservations.length}}</strong><small>données synchronisées</small></article><article><span>CONFIRMÉES</span><strong>{{confirmedCount}}</strong><small>statut opérationnel</small></article></div>
+        <div class="console-grid"><section class="panel"><header><div><span>ACTIVITÉS</span><h2>Catalogue live</h2></div><a routerLink="/activities">Ouvrir</a></header><div class="data-row" *ngFor="let activity of activities.slice(0,6)"><b>{{activity.category.icon}}</b><div><strong>{{activity.title}}</strong><span>{{activity.location}}</span></div><small>{{activity.availablePlaces}} / {{activity.capacity}}</small></div></section><section class="panel"><header><div><span>RÉSERVATIONS</span><h2>Derniers flux</h2></div></header><div class="data-row" *ngFor="let reservation of reservations.slice(0,6)"><b>CP</b><div><strong>{{reservation.reservationReference}}</strong><span>{{reservation.activityTitle}}</span></div><small [class.cancelled]="reservation.status==='CANCELLED'">{{reservation.status}}</small></div><p *ngIf="!reservations.length" class="panel-empty">Aucune réservation disponible.</p></section></div>
       </div>
     </section>
   `,
   styles: [`
-    .admin{max-width:1100px;margin:auto;padding:3.5rem 4vw}.admin header span{color:#2563eb;font-weight:900}.admin h1{font-size:3rem;margin:.3rem 0}.admin header p{color:#64748b}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}.cards article{padding:1.5rem;border:1px solid #e2e8f0;border-radius:1rem;background:white}.cards article>span{color:#2563eb;font-weight:800}.cards a{display:inline-block;margin-top:.5rem;color:#2563eb;text-decoration:none;font-weight:900}@media(max-width:700px){.cards{grid-template-columns:1fr}.admin h1{font-size:2.2rem}}
+    :host{display:block}.console{min-height:calc(100vh - 78px);display:grid;grid-template-columns:76px 1fr}.sidebar{border-right:1px solid var(--line);background:rgba(11,18,37,.66);display:flex;flex-direction:column;align-items:center;padding:1.2rem 0}.console-mark{width:42px;height:42px;border:1px solid rgba(0,229,255,.24);border-radius:12px;display:grid;place-items:center;color:var(--text);font-weight:900}.console-mark span{color:var(--cyan)}.sidebar nav{display:grid;gap:.45rem;margin:auto 0}.sidebar button,.sidebar>a{width:50px;height:50px;border:0;border-radius:12px;background:transparent;color:var(--muted);display:grid;place-items:center;text-decoration:none}.sidebar button.active{color:var(--cyan);border:1px solid rgba(0,229,255,.18);background:rgba(0,229,255,.06)}.sidebar button span,.sidebar>a span{display:none}.console-main{min-width:0;padding:3.5rem 4vw}.console-main header{display:flex;justify-content:space-between;align-items:end}.console-main header>div>span{color:var(--cyan);font-size:.62rem;letter-spacing:.16em}.console-main h1{font-size:3.5rem;letter-spacing:-.06em;margin:.35rem 0}.live{display:flex!important;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.55rem .7rem;color:var(--muted)!important;font-size:.55rem}.live i{width:7px;height:7px;border-radius:50%;background:#55e6a5;box-shadow:0 0 12px #55e6a5}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:2rem 0}.metrics article{min-height:150px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 80% 0,rgba(56,107,255,.12),transparent 8rem),rgba(11,18,37,.66);padding:1.1rem}.metrics article span{color:var(--muted);font-size:.55rem}.metrics article strong{display:block;font-size:3.2rem;margin:.35rem 0}.metrics article small{color:#65718a}.console-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.panel{min-height:390px;border:1px solid var(--line);border-radius:16px;background:rgba(11,18,37,.66);padding:1rem}.panel>header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.8rem}.panel>header span{color:var(--cyan);font-size:.55rem}.panel>header h2{margin:.25rem 0}.panel>header a{color:var(--cyan);text-decoration:none;font-size:.68rem}.data-row{min-height:58px;border-bottom:1px solid rgba(160,171,196,.08);display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:.6rem}.data-row>b{width:34px;height:34px;border-radius:9px;background:rgba(56,107,255,.12);display:grid;place-items:center}.data-row strong{display:block;font-size:.72rem}.data-row span{display:block;color:var(--muted);font-size:.58rem;margin-top:.15rem}.data-row small{color:#55e6a5}.data-row small.cancelled{color:#ff8aa0}.panel-empty{color:var(--muted);text-align:center;padding:2rem}@media(max-width:900px){.console{grid-template-columns:58px 1fr}.console-main{padding:2.5rem 3vw}.metrics{grid-template-columns:1fr 1fr}.console-grid{grid-template-columns:1fr}.console-main h1{font-size:2.6rem}}@media(max-width:600px){.console{grid-template-columns:1fr}.sidebar{display:none}.metrics{grid-template-columns:1fr 1fr}.console-main{padding:2.5rem 4vw}.console-main h1{font-size:2.2rem}.live{display:none!important}}
   `]
 })
-export class AdminComponent {}
+export class AdminComponent implements OnInit {
+  private api=inject(ApiService);
+  activities: Activity[]=[]; categories: Category[]=[]; reservations: Reservation[]=[];
+  get confirmedCount(){return this.reservations.filter(r=>r.status==='CONFIRMED').length}
+  ngOnInit(){this.api.getActivities(0,30).subscribe(p=>this.activities=p.content);this.api.getCategories().subscribe(c=>this.categories=c);this.api.getAllReservations(0,30).subscribe(p=>this.reservations=p.content);}
+}

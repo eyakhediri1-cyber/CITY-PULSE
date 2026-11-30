@@ -11,6 +11,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import jakarta.validation.ConstraintViolationException;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     record ErrorResponse(LocalDateTime timestamp, int status, String error, String message) {}
@@ -64,5 +66,22 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> accessDenied(Exception exception) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
             .body(new ErrorResponse(LocalDateTime.now(), 403, "Forbidden", "Accès refusé"));
+    }
+
+    @ExceptionHandler(OpenTripMapException.class)
+    public ResponseEntity<ErrorResponse> openTripMap(OpenTripMapException exception) {
+        HttpStatus status = HttpStatus.resolve(exception.getStatus());
+        if (status == null) status = HttpStatus.BAD_GATEWAY;
+        String label = status == HttpStatus.NOT_FOUND ? "Not Found" :
+            status == HttpStatus.TOO_MANY_REQUESTS ? "Too Many Requests" :
+            status.is5xxServerError() ? "External Service Error" : "External API Error";
+        return ResponseEntity.status(status)
+            .body(new ErrorResponse(LocalDateTime.now(), status.value(), label, exception.getMessage()));
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> constraintViolation(ConstraintViolationException exception) {
+        return ResponseEntity.badRequest()
+            .body(new ErrorResponse(LocalDateTime.now(), 400, "Bad Request", "Paramètres de recherche invalides"));
     }
 }

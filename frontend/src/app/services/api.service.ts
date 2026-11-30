@@ -7,6 +7,15 @@ export interface Category { id: number; name: string; description: string; icon:
 export interface Activity { id: number; title: string; description: string; location: string; address: string; latitude: number | null; longitude: number | null; startDate: string; endDate: string; price: number; capacity: number; availablePlaces: number; imageUrl: string; category: Category; }
 export interface Page<T> { content: T[]; totalElements: number; totalPages: number; number: number; size: number; }
 export interface Reservation { id: number; reservationReference: string; userId: number; activityId: number; activityTitle: string; numberOfPlaces: number; totalPrice: number; status: string; reservationDate: string; }
+export interface GeoapifyPlace {
+  source: 'GEOAPIFY'; xid: string; name: string; latitude: number | null; longitude: number | null;
+  category: string | null; distanceMeters: number | null; description: string | null; address: string | null;
+  imageUrl: string | null; wikipediaUrl: string | null; websiteUrl: string | null; reservable: false;
+}
+export interface GeoapifySearch {
+  source: 'GEOAPIFY'; city: string; country: string; latitude: number; longitude: number;
+  radius: number; limit: number; offset: number; places: GeoapifyPlace[]; attribution: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -36,5 +45,16 @@ export class ApiService {
   }
   cancelReservation(id: number): Observable<Reservation> {
     return this.http.put<Reservation>(`${this.baseUrl}/reservations/${id}/cancel`, {});
+  }
+  getAllReservations(page = 0, size = 20): Observable<Page<Reservation>> {
+    return this.http.get<Page<Reservation>>(`${this.baseUrl}/reservations`, { params: { page, size } });
+  }
+  searchWorldPlaces(city: string, country = '', categories = '', radius = 10000, limit = 20, offset = 0): Observable<GeoapifySearch> {
+    return this.http.get<GeoapifySearch>(`${this.baseUrl}/opentripmap/search`, {
+      params: { city, country, categories, radius, limit, offset }
+    });
+  }
+  getWorldPlaceDetails(xid: string): Observable<GeoapifyPlace> {
+    return this.http.get<GeoapifyPlace>(`${this.baseUrl}/opentripmap/places/${encodeURIComponent(xid)}`);
   }
 }

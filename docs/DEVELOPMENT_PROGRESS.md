@@ -262,3 +262,36 @@ The percentage is measured against implemented user-facing requirements and veri
 - The ADMIN dashboard is guarded and visible but does not yet contain full activity/category CRUD forms; the backend CRUD API is complete.
 - Open-Meteo network failure behavior is handled but should be exercised with mocked downtime tests.
 - Coordinate weather lookup is not exposed independently; the current external call accepts a city name and geocodes it.
+
+## Phase Ultra Futuristic UI — 29 November 2026
+
+- **Status:** Implemented and validated.
+- **Design system:** dark smart-city palette, cyan/violet/neon accents, glass surfaces, fine grids, ambient light and view transitions.
+- **Motion:** entrance reveals, particles, atmospheric rings, skeletons, card perspective, route transitions and reduced-motion support.
+- **Home:** cinematic hero, live weather, search, category rail, popular activity cards and city discovery section.
+- **Discovery:** premium search deck, animated category pills, availability indicators and responsive card grid.
+- **Activity detail:** immersive hero, facts, weather card, booking panel and darkened Leaflet/OpenStreetMap map.
+- **Reservations:** dashboard summary, status indicators, animated list and confirmation overlay.
+- **Authentication:** glass split-screen login/register with clear network, credential and session feedback.
+- **Admin:** sidebar console with live activity, category and reservation metrics.
+- **Backend protection:** no Java, REST, SOAP, PostgreSQL, Flyway or security files were modified during the redesign.
+- **Validation:** Angular tests 21/21 passed; production build passed; live frontend 200, activities 200, weather 200 and SOAP WSDL 200.
+- **Warnings:** Angular Leaflet CommonJS warning was removed from build configuration; no budget errors remain.
+
+## OpenTripMap Worldwide Places Integration (29 November 2026)
+
+- **Status:** Implemented and verified with mocked external API tests.
+- **Backend:** isolated configuration, RestClient client, service, DTOs and REST controller under the existing Spring Boot package.
+- **Endpoints:** `GET /api/opentripmap/search` and `GET /api/opentripmap/places/{xid}` are public discovery endpoints.
+- **Source separation:** every external place is marked `source=OPENTRIPMAP` and `reservable=false`; no external place is inserted into PostgreSQL or connected to reservation creation.
+- **Geocoding:** city and optional country are resolved with `/en/places/geoname`.
+- **Discovery:** `/en/places/radius` is used with category, radius, limit and offset parameters.
+- **Details:** `/en/places/xid/{xid}` supplies description, address, preview image, Wikipedia and website when available.
+- **Security:** `OPENTRIPMAP_API_KEY` is server-side only and never returned or logged.
+- **Resilience:** timeout, cache TTL, local per-minute rate limiting, HTTP status mapping and external-service fallback messages are implemented.
+- **Attribution:** REST responses include OpenStreetMap/OpenTripMap ODbL attribution text.
+- **Frontend:** `/places` and `/places/:xid` provide worldwide search, category/radius filters, loading/empty/error states and Leaflet markers.
+- **Tests:** 5 mocked OpenTripMap service tests pass, covering city search, unknown city, missing optional details, quota and missing API key.
+- **Frontend tests:** 25 Angular tests pass, including OpenTripMap service and non-reservable place coverage.
+- **Backend suite:** 14 tests pass: PostgreSQL, OpenTripMap, JWT/REST and SOAP.
+- **Builds:** Angular production build and `mvn clean package` pass.
