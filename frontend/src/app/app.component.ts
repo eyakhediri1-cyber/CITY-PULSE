@@ -44,6 +44,21 @@ import { CommonModule } from '@angular/common';
     main{padding-top:78px;min-height:100vh}
     @media(max-width:980px){.topbar{padding:0 4vw}.brand-name{display:none}nav a{padding:0 .7rem}nav a span{display:none}}
     @media(max-width:720px){.topbar{height:68px}.brand-name{display:block}.mobile-menu{display:grid;place-items:center;width:40px;height:40px;margin-left:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}nav{display:none;position:absolute;top:68px;left:4vw;right:4vw;padding:.55rem;border:1px solid var(--line);border-radius:14px;background:rgba(5,8,22,.96);box-shadow:0 20px 50px rgba(0,0,0,.4)}nav.open{display:grid}nav a{height:52px;border-radius:8px}nav a::after{display:none}.nav-account{display:flex}.account{display:none}main{padding-top:68px}}
+
+    /* CITY PULSE / holographic command-shell */
+    .topbar{height:76px;padding-inline:clamp(1rem,4vw,4.5rem);background:linear-gradient(90deg,rgba(3,8,22,.9),rgba(7,15,35,.72),rgba(3,8,22,.9));border-bottom:1px solid rgba(80,226,255,.2);box-shadow:0 10px 40px rgba(0,0,0,.22),0 1px 22px rgba(0,221,255,.045);}
+    .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.55),rgba(139,92,255,.55),transparent);pointer-events:none}
+    .brand-mark{border-radius:11px;transform:rotate(0deg);box-shadow:0 0 22px rgba(0,229,255,.13),inset 0 0 18px rgba(0,229,255,.12)}
+    .brand-mark::before{content:"";position:absolute;inset:-5px;border:1px solid rgba(0,229,255,.12);border-radius:14px;transform:rotate(45deg)}
+    nav{padding:5px;border:1px solid rgba(110,210,255,.1);border-radius:14px;background:rgba(8,17,38,.42);box-shadow:inset 0 0 24px rgba(0,229,255,.025)}
+    nav a{height:44px;padding-inline:1rem;border-radius:9px;font-size:.76rem;letter-spacing:.025em}
+    nav a::after{left:22%;right:22%;bottom:1px;height:1px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
+    nav a.active{background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(94,111,255,.09));box-shadow:inset 0 0 18px rgba(0,229,255,.04)}
+    .join{border-color:rgba(0,229,255,.38);background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(139,92,255,.12));box-shadow:0 0 24px rgba(0,229,255,.08);transition:transform .25s,box-shadow .25s}
+    .join:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(0,229,255,.2)}
+    .profile b{border:1px solid rgba(0,229,255,.35);box-shadow:0 0 20px rgba(0,229,255,.16)}
+    @media(max-width:980px){nav{border:0;background:transparent;box-shadow:none}}
+    @media(max-width:720px){nav{border:1px solid rgba(0,229,255,.22);background:rgba(4,10,25,.97);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 35px rgba(0,229,255,.08)}nav a.active{background:rgba(0,229,255,.09)}}
   `]
 })
 export class AppComponent {

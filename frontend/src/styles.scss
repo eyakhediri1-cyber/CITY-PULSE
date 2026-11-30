@@ -46,3 +46,466 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Global holographic atmosphere */
+:root{--cyan:#45edff;--blue:#397bff;--violet:#9a70ff;--line:rgba(112,205,255,.16);--glass:rgba(7,17,39,.76)}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(0,229,255,.09),transparent 38rem),radial-gradient(circle at 88% 24%,rgba(139,92,255,.12),transparent 28rem),radial-gradient(circle at 6% 72%,rgba(32,103,255,.08),transparent 30rem),linear-gradient(180deg,#030713 0%,#060b1c 52%,#040816 100%)}
+body::before{background-image:linear-gradient(rgba(75,190,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(75,190,255,.025) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 0%,black,transparent 78%)}
+::selection{background:rgba(0,229,255,.28);color:#fff}
+
+
+/* Holographic city layer: decorative only, data bindings remain untouched */
+/* Holographic city layer: decorative only, data bindings remain untouched */
+.hero{isolation:isolate;background-image:linear-gradient(105deg,rgba(3,7,20,.96) 0%,rgba(3,10,27,.76) 46%,rgba(4,8,24,.38) 100%),url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85');}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.72;background:radial-gradient(ellipse at 73% 47%,rgba(0,229,255,.16),transparent 32%),radial-gradient(ellipse at 83% 58%,rgba(120,83,255,.17),transparent 35%),linear-gradient(90deg,transparent 49.8%,rgba(0,229,255,.08) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(0,229,255,.06) 50%,transparent 50.2%);background-size:auto,auto,72px 72px,72px 72px;mix-blend-mode:screen;animation:holo-breathe 8s ease-in-out infinite alternate}
+.hero::after{z-index:3;background:linear-gradient(transparent,rgba(5,8,22,.96))}
+.city-grid{z-index:0;opacity:.8;background-size:42px 42px;mask-image:linear-gradient(90deg,black,rgba(0,0,0,.75) 58%,transparent 100%)}
+.hero-copy{z-index:4}.hero-signal{z-index:4;filter:drop-shadow(0 0 32px rgba(0,229,255,.12))}
+.hero-signal::before{content:"CITY PULSE // LIVE URBAN INTELLIGENCE";position:absolute;top:3%;right:0;color:rgba(111,230,255,.58);font:600 .56rem/1.2 ui-monospace,monospace;letter-spacing:.2em;text-align:right;text-shadow:0 0 12px rgba(0,229,255,.55)}
+.hero-signal::after{content:"LAT 35.8256° N   /   LONG 10.6084° E";position:absolute;bottom:5%;right:0;color:rgba(111,230,255,.48);font:500 .52rem/1.2 ui-monospace,monospace;letter-spacing:.13em}
+.signal-ring{border-color:rgba(0,229,255,.28);box-shadow:0 0 24px rgba(0,229,255,.035),inset 0 0 24px rgba(0,229,255,.025)}
+.ring-a{border-width:1px;outline:1px solid rgba(139,92,255,.12);outline-offset:10px}
+.ring-b{border-color:rgba(139,92,255,.25);filter:drop-shadow(0 0 8px rgba(139,92,255,.2))}
+.weather-orb{position:relative;border-color:rgba(80,232,255,.48);background:radial-gradient(circle at 50% 35%,rgba(0,229,255,.2),rgba(20,38,79,.82) 48%,rgba(4,10,26,.96) 74%);box-shadow:0 0 90px rgba(0,229,255,.17),0 0 150px rgba(99,83,255,.12),inset 0 0 55px rgba(0,229,255,.12);}
+.weather-orb::before,.weather-orb::after{content:"";position:absolute;inset:-13px;border:1px solid rgba(0,229,255,.24);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 20px rgba(0,229,255,.1)}
+.weather-orb::after{inset:-24px;border-color:rgba(139,92,255,.2);transform:rotateX(68deg) rotate(48deg)}
+.orb-top span{text-shadow:0 0 12px rgba(0,229,255,.8)}
+.weather-orb>strong{text-shadow:0 0 24px rgba(0,229,255,.38)}
+.hero-search{border-color:rgba(0,229,255,.3);background:linear-gradient(110deg,rgba(5,16,36,.88),rgba(13,19,48,.76));box-shadow:0 16px 55px rgba(0,0,0,.28),0 0 28px rgba(0,229,255,.08),inset 0 0 24px rgba(0,229,255,.035)}
+.hero-search::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 15%,rgba(0,229,255,.07) 50%,transparent 85%);animation:holo-sweep 6s ease-in-out infinite}
+.category-track button,.activity-grid article,.city-discovery{border-color:rgba(105,193,255,.16);background:linear-gradient(145deg,rgba(12,28,55,.78),rgba(6,12,29,.72));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.category-track button:hover,.activity-grid article:hover{border-color:rgba(0,229,255,.48);box-shadow:0 18px 50px rgba(0,0,0,.3),0 0 30px rgba(0,229,255,.09),inset 0 0 22px rgba(0,229,255,.035)}
+.activity-grid article{backdrop-filter:blur(14px)}
+.city-discovery{position:relative;isolation:isolate;box-shadow:0 24px 80px rgba(0,0,0,.18),inset 0 0 55px rgba(0,229,255,.035)}
+.city-discovery::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent,rgba(0,229,255,.07),transparent);background-size:200% 100%;animation:holo-sweep 9s linear infinite}
+.city-orb{box-shadow:0 0 55px rgba(0,229,255,.08),inset 0 0 45px rgba(0,229,255,.04)}
+.orb-core{box-shadow:0 0 35px rgba(0,229,255,.55),0 0 85px rgba(56,107,255,.35),inset 0 0 22px rgba(255,255,255,.3);animation:core-pulse 4s ease-in-out infinite}
+@keyframes holo-breathe{from{opacity:.42;filter:hue-rotate(0deg)}to{opacity:.82;filter:hue-rotate(18deg)}}
+@keyframes holo-sweep{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes core-pulse{0%,100%{transform:scale(.96);filter:brightness(.9)}50%{transform:scale(1.06);filter:brightness(1.25)}}
+@media(max-width:900px){.hero::before{opacity:.42}.hero-signal::before,.hero-signal::after{display:none}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero-search::before,.city-discovery::before,.orb-core{animation:none!important}}
+
+
+/* ==========================================================
+   CITY PULSE — FUTURE INTERFACE / GLOBAL VISUAL ENGINE
+   Shared visual layer — no component logic or API changes
+   ========================================================== */
+
+:root {
+  --cyan: #45edff;
+  --blue: #397bff;
+  --violet: #9a70ff;
+  --pink: #e879ff;
+  --line: rgba(112, 205, 255, .2);
+  --glass: rgba(7, 17, 39, .76);
+  --glass-strong: rgba(9, 21, 48, .9);
+  --glow-cyan: 0 0 24px rgba(69, 237, 255, .12);
+  --glow-violet: 0 0 30px rgba(154, 112, 255, .13);
+}
+
+/* Atmospheric depth */
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(28, 91, 190, .17), transparent 34rem),
+    radial-gradient(ellipse at 92% 38%, rgba(120, 57, 210, .13), transparent 36rem),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 190, 220, .08), transparent 35rem),
+    #040714;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .2;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(120, 190, 255, .025) 4px
+  );
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+app-root {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Shared page headings */
+.discovery-head h1,
+.dashboard-head h1,
+.world-head h1,
+.console-main h1,
+.hero-content h1,
+.identity h1 {
+  text-shadow: 0 0 38px rgba(69, 237, 255, .13);
+}
+
+.discovery-head h1 em,
+.dashboard-head h1 em,
+.world-head h1 em {
+  background: linear-gradient(100deg, #fff 5%, var(--cyan) 48%, var(--violet) 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Glass surfaces — shared across the application */
+.activity-grid article,
+.reservation-grid article,
+.summary > div,
+.metrics article,
+.panel,
+.content-panel,
+.booking-panel,
+.auth-panel form,
+.search-deck,
+.result-summary,
+.results article,
+.detail-card,
+.error-state,
+.empty-state {
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(112, 205, 255, .19);
+  background-color: rgba(8, 19, 43, .72);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .045),
+    0 14px 45px rgba(0, 0, 0, .16);
+  transition:
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease,
+    transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Fine holographic edge */
+.activity-grid article::before,
+.reservation-grid article::before,
+.summary > div::before,
+.metrics article::before,
+.panel::before,
+.content-panel::before,
+.booking-panel::before,
+.auth-panel form::before,
+.result-summary::before,
+.results article::before,
+.detail-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(69, 237, 255, .3),
+    transparent 32%,
+    transparent 68%,
+    rgba(154, 112, 255, .22)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: .65;
+}
+
+.activity-grid article:hover,
+.reservation-grid article:hover,
+.summary > div:hover,
+.metrics article:hover,
+.panel:hover,
+.content-panel:hover,
+.detail-card:hover,
+.results article:hover {
+  transform: translateY(-4px);
+  border-color: rgba(69, 237, 255, .42);
+  background-color: rgba(11, 27, 58, .86);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, .28),
+    0 0 30px rgba(0, 210, 255, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+/* Activity cards */
+.activity-grid article {
+  border-radius: 19px;
+  overflow: hidden;
+}
+
+.activity-image {
+  overflow: hidden;
+}
+
+.activity-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 48%, rgba(4, 8, 22, .45)),
+    linear-gradient(120deg, rgba(69, 237, 255, .08), transparent 55%);
+  opacity: .85;
+  transition: opacity .4s ease;
+}
+
+.activity-grid article:hover .activity-image::after {
+  opacity: .45;
+}
+
+.activity-body {
+  background: linear-gradient(110deg, rgba(10, 23, 49, .96), rgba(12, 17, 42, .9));
+}
+
+/* Search fields and form controls */
+.search-box,
+.search-deck,
+.booking-panel input,
+.auth-panel input {
+  border-color: rgba(112, 205, 255, .2);
+}
+
+.search-box:focus-within,
+.search-deck:focus-within,
+.booking-panel input:focus,
+.auth-panel input:focus {
+  border-color: rgba(69, 237, 255, .65);
+  box-shadow:
+    0 0 0 3px rgba(69, 237, 255, .07),
+    0 0 28px rgba(69, 237, 255, .1);
+}
+
+.search-deck input,
+.search-deck select,
+.booking-panel input,
+.auth-panel input {
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.search-deck input:hover,
+.search-deck select:hover,
+.booking-panel input:hover,
+.auth-panel input:hover {
+  border-color: rgba(69, 237, 255, .35);
+  background-color: rgba(8, 20, 44, .9);
+}
+
+input::placeholder {
+  color: rgba(160, 177, 207, .55);
+}
+
+/* Futuristic action buttons */
+.reserve,
+.submit,
+.search-deck button.search {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: linear-gradient(110deg, #2468db, #6549d8 55%, #914bd4);
+  box-shadow:
+    0 8px 25px rgba(55, 93, 230, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.reserve::before,
+.submit::before,
+.search-deck button.search::before {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -45%;
+  width: 35%;
+  height: 260%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+.reserve:hover:not(:disabled),
+.submit:hover:not(:disabled),
+.search-deck button.search:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.13);
+  box-shadow:
+    0 13px 35px rgba(55, 93, 230, .35),
+    0 0 25px rgba(69, 237, 255, .13);
+}
+
+.reserve:hover::before,
+.submit:hover::before,
+.search-deck button.search:hover::before {
+  left: 125%;
+}
+
+/* Navigation inside discovery and admin */
+.category-pills button,
+.sidebar button,
+.sidebar > a {
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.category-pills button:hover,
+.sidebar button:hover,
+.sidebar > a:hover {
+  color: var(--cyan);
+  border-color: rgba(69, 237, 255, .24);
+  background: rgba(69, 237, 255, .07);
+}
+
+.category-pills button.selected,
+.sidebar button.active {
+  box-shadow: 0 0 20px rgba(69, 237, 255, .08);
+}
+
+/* Reservation dashboard */
+.reservation-grid article {
+  border-radius: 17px;
+}
+
+.reservation-index,
+.place-icon {
+  background: linear-gradient(145deg, rgba(69, 237, 255, .1), rgba(154, 112, 255, .08));
+  box-shadow: inset 0 0 18px rgba(69, 237, 255, .035);
+}
+
+.status,
+.sync,
+.live,
+.source-badge {
+  backdrop-filter: blur(10px);
+}
+
+/* Admin console */
+.console {
+  background:
+    radial-gradient(ellipse at 85% 0, rgba(74, 86, 220, .07), transparent 28rem);
+}
+
+.sidebar {
+  background: rgba(5, 13, 31, .78);
+  backdrop-filter: blur(18px);
+}
+
+.metrics article {
+  overflow: hidden;
+}
+
+.metrics article strong {
+  background: linear-gradient(120deg, #fff, var(--cyan) 75%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.data-row {
+  transition: background .25s ease, padding .25s ease;
+}
+
+.data-row:hover {
+  padding-left: .45rem;
+  background: rgba(69, 237, 255, .035);
+}
+
+/* World discovery */
+.results article {
+  border-radius: 15px;
+}
+
+.results article.selected {
+  border-color: rgba(69, 237, 255, .55);
+  box-shadow: 0 0 24px rgba(69, 237, 255, .08);
+}
+
+.world-map,
+.map {
+  border-color: rgba(69, 237, 255, .24);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .2), 0 0 25px rgba(69, 237, 255, .04);
+}
+
+/* Detail and booking */
+.hero-panel {
+  border-color: rgba(112, 205, 255, .25);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .25);
+}
+
+.availability {
+  box-shadow: 0 0 35px rgba(69, 237, 255, .08), inset 0 0 25px rgba(69, 237, 255, .035);
+}
+
+/* Confirmation dialog */
+.confirm-overlay section {
+  border-color: rgba(112, 205, 255, .3);
+  background: rgba(7, 16, 37, .96);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .6), 0 0 45px rgba(69, 237, 255, .06);
+}
+
+/* Smooth transitions and focus */
+a, button, input, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(69, 237, 255, .75);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: rgba(69, 237, 255, .3);
+}
+
+/* Responsive refinement */
+@media (max-width: 900px) {
+  .activity-grid article:hover,
+  .reservation-grid article:hover,
+  .summary > div:hover,
+  .metrics article:hover,
+  .panel:hover,
+  .content-panel:hover,
+  .detail-card:hover,
+  .results article:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .activity-grid article,
+  .reservation-grid article,
+  .summary > div,
+  .metrics article,
+  .panel,
+  .content-panel,
+  .booking-panel,
+  .auth-panel form,
+  .result-summary,
+  .results article {
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-grid article,
+  .reservation-grid article,
+  .summary > div,
+  .metrics article,
+  .panel,
+  .content-panel,
+  .detail-card,
+  .results article,
+  .reserve,
+  .submit {
+    transition: none !important;
+  }
+}
